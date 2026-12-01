@@ -6578,16 +6578,16 @@ function saveProduct(i){
     );
   }
 
-  if(
-    !safeHTTPS(
-      o.supplierUrl
-    )
-  ){
 
+  if(
+    o.supplierUrl &&
+    !safeHTTPS(o.supplierUrl)
+  ){
     return alert(
-      'https:// から始まる仕入れ先URLを入力してください'
+      '仕入れ先URLを確認してください'
     );
   }
+
 
   if(
     o.public&&
